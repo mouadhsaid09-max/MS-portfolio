@@ -1123,9 +1123,47 @@
   @media (prefers-reduced-motion:reduce){#work.open .cw{animation:none}}
 
   /* ---------- awards and testimonials ---------- */
-  .aw{list-style:none;position:relative;z-index:2;margin-top:clamp(24px,3vw,44px);display:grid;gap:0;max-width:470px}
-  .aw li{display:flex;gap:18px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(255,255,255,.15);font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em}
-  .aw b{font-weight:500;color:var(--coral);white-space:nowrap;min-width:5em}
+  .awx{padding:0;border-radius:var(--r);overflow:hidden;background:#0a0a0a;border:1px solid rgba(255,255,255,.1)}
+  .aw-g{display:grid;grid-template-columns:1fr 1fr}
+  .aw-f{display:flex;flex-direction:column;min-width:0}
+  .aw-f + .aw-f{border-left:1px solid rgba(255,255,255,.1)}
+  .aw-st{overflow:hidden}
+  .aw-ph{position:relative;aspect-ratio:1200/1173}
+  .aw-ph > img,.aw-l{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .aw-ph > img,.aw-l,.aw-l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .aw-ph > img{transition:opacity .7s}
+  .awx.lit .aw-ph > img{opacity:.7}
+  .aw-l{opacity:0;pointer-events:none;transition:opacity .55s cubic-bezier(.2,.7,.2,1)}
+  /* the lamp above each trophy */
+  .aw-l b{position:absolute;left:var(--x);top:0;width:58%;height:86%;transform:translateX(-50%) scaleX(.55);transform-origin:50% 0;opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s;z-index:1;mix-blend-mode:screen;filter:blur(clamp(7px,1.1vw,16px))}
+  .aw-l b::before{content:"";position:absolute;inset:-6% 0 0;background:linear-gradient(rgba(255,236,214,.5),rgba(255,214,178,.13) 55%,transparent);clip-path:polygon(41% 0,59% 0,96% 100%,4% 100%)}
+  .aw-l.on{opacity:1;animation:awOn .75s linear}
+  .aw-l.on b{opacity:1;transform:translateX(-50%)}
+  .aw-l.hint{opacity:.34}
+  .aw-l.tease{animation:awTz 1.1s ease-out var(--d,0s) both}
+  @keyframes awOn{0%{opacity:0}9%{opacity:.85}15%{opacity:.12}27%{opacity:.7}33%{opacity:.3}48%,100%{opacity:1}}
+  @keyframes awTz{0%{opacity:0}12%{opacity:.75}20%{opacity:.2}34%{opacity:.8}100%{opacity:0}}
+  .aw-b{position:absolute;display:flex;align-items:flex-end;justify-content:center;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px}
+  .aw-b:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .aw-b span{min-height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;font-size:15px;letter-spacing:-.015em;white-space:nowrap;background:rgba(10,10,10,.62);color:rgba(255,255,255,.82);transition:background .35s,color .35s}
+  .aw-b:hover span{color:#fff;background:rgba(10,10,10,.85)}
+  .aw-b[aria-pressed=true] span{background:#fff;color:#111}
+  .aw-p{flex:1;display:grid;padding:clamp(18px,2vw,30px) clamp(20px,2.6vw,42px) clamp(28px,3vw,46px)}
+  .aw-p > div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+  .aw-p > div.on{visibility:visible;opacity:1;transition:opacity .5s .12s}
+  .aw-p > div > *{transform:translateY(16px);transition:transform .25s}
+  .aw-p > div.on > *{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1) .1s}
+  .aw-p > div.on > * + *{transition-delay:.17s}
+  .aw-p h4{font-size:clamp(38px,4.8vw,76px);font-weight:500;letter-spacing:-.05em;line-height:.95}
+  .aw-p .aw-r h4{font-size:clamp(76px,10.4vw,168px);letter-spacing:-.06em;line-height:.86;white-space:nowrap}
+  .aw-w{margin-top:12px;font-size:clamp(17px,1.4vw,20px);line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+  .aw-w em{display:block;font-style:normal;color:var(--awc)}
+  .aw-f{--awc:var(--coral)} .aw-f + .aw-f{--awc:#e9bf6a}
+  .aw-t{margin-top:18px;max-width:46ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5;letter-spacing:-.012em;color:rgba(246,245,244,.76)}
+  .aw-p .aw-c{margin-top:18px;font-size:16px;line-height:1.4;letter-spacing:-.012em;color:var(--dim)}
+  .js .awx + .recog{margin-top:clamp(56px,7vw,110px)}
+  @media (max-width:760px){.aw-g{grid-template-columns:1fr}.aw-f + .aw-f{border-left:0;border-top:1px solid rgba(255,255,255,.1)}}
+  @media (prefers-reduced-motion:reduce){.aw-l.on,.aw-l.tease{animation:none}.aw-l b,.aw-p > div > *{transition:none}}
   .ts-g.many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px}
   .ts{border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);padding:clamp(24px,3.6vw,58px);display:grid;gap:clamp(26px,3vw,44px)}
   .ts-l{font-size:clamp(26px,3.5vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1.08;text-wrap:balance;max-width:20ch}
@@ -1665,14 +1703,33 @@
     <span class="pill">Awards <b>04</b></span>
   </div>
 
-  <div class="inner award-hero">
-    <div class="wash" aria-hidden="true"><b></b></div>
-    <div style="position:relative;z-index:2">
-      <span class="pill">Gold winner</span>
-      <h3><span class="grad">&times;4</span> gold awards</h3>
-      <ul class="aw"><li><b>&times;2 Gold</b><span>African Cristal Festival</span></li><li><b>&times;2 Gold</b><span>Luum Awards</span></li></ul>
+  <div class="inner awx" id="awx">
+    <div class="aw-g">
+      <article class="aw-f">
+        <div class="aw-st"><div class="aw-ph"><img src="img/aw-c.webp" width="1200" height="1173" alt="Two African Cristal Festival trophies on a red plinth">
+          <i class="aw-l" data-n="c1" style="--x:33.0%"><b></b><img src="img/aw-c1.webp" width="1200" height="1173" alt=""></i>
+          <i class="aw-l" data-n="c2" style="--x:67.0%"><b></b><img src="img/aw-c2.webp" width="1200" height="1173" alt=""></i>
+          <button type="button" class="aw-b" data-n="c1" aria-pressed="false" aria-controls="awp-c" aria-label="African Cristal Festival, Gold for Drawn By: turn the light on" style="left:16%;top:22%;width:34%;height:69%"><span>Drawn By</span></button>
+          <button type="button" class="aw-b" data-n="c2" aria-pressed="false" aria-controls="awp-c" aria-label="African Cristal Festival, Gold for Vit’Up Cup: turn the light on" style="left:50%;top:22%;width:34%;height:69%"><span>Vit’Up Cup</span></button></div></div>
+        <div class="aw-p" id="awp-c" aria-live="polite">
+          <div class="aw-r on"><h4>&times;2 Gold</h4><p class="aw-w">African Cristal Festival</p><p class="aw-t">Tap a trophy to turn its light on.</p></div>
+          <div class="aw-d" data-n="c1"><h4>Drawn By</h4><p class="aw-w">African Cristal Festival <em>Gold, Use of AI</em></p><p class="aw-t">Children living with blood cancers drew their own characters. AI interpreted each drawing without losing what the child had imagined, then 3D modelling and printing turned it into a figurine you can hold.</p><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group</p></div>
+          <div class="aw-d" data-n="c2"><h4>Vit’Up Cup</h4><p class="aw-w">African Cristal Festival <em>Gold, Strategy on Social Media</em></p><p class="aw-t">The social media strategy behind the Vit’Up Cup earned the second Cristal.</p><p class="aw-c">Vit’Up, with Ealan Group</p></div>
+        </div>
+      </article>
+      <article class="aw-f">
+        <div class="aw-st"><div class="aw-ph"><img src="img/aw-l.webp" width="1200" height="1173" alt="Two Luum Awards trophies on a red plinth">
+          <i class="aw-l" data-n="l1" style="--x:36.5%"><b></b><img src="img/aw-l1.webp" width="1200" height="1173" alt=""></i>
+          <i class="aw-l" data-n="l2" style="--x:63.5%"><b></b><img src="img/aw-l2.webp" width="1200" height="1173" alt=""></i>
+          <button type="button" class="aw-b" data-n="l1" aria-pressed="false" aria-controls="awp-l" aria-label="Luum Awards, Gold for Drawn By: turn the light on" style="left:24%;top:6%;width:25%;height:86%"><span>Drawn By</span></button>
+          <button type="button" class="aw-b" data-n="l2" aria-pressed="false" aria-controls="awp-l" aria-label="Luum Awards, Gold for Drawn By: turn the light on" style="left:51%;top:6%;width:25%;height:86%"><span>Drawn By</span></button></div></div>
+        <div class="aw-p" id="awp-l" aria-live="polite">
+          <div class="aw-r on"><h4>&times;2 Gold</h4><p class="aw-w">Luum Awards</p><p class="aw-t">Tap a trophy to turn its light on.</p></div>
+          <div class="aw-d" data-n="l1"><h4>Drawn By</h4><p class="aw-w">Luum Awards <em>Gold, Causes</em></p><p class="aw-t">The young patients were presented as artists first. Their figurines went on show in the gallery of Carrefour La Marsa, for every shopper to see.</p><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group</p></div>
+          <div class="aw-d" data-n="l2"><h4>Drawn By</h4><p class="aw-w">Luum Awards <em>Gold, Causes</em></p><p class="aw-t">The second Gold for the same idea. Figurines, T-shirts and stickers were sold for ATGMO, the Tunisian association of bone marrow transplant patients, and each buyer received a few words written by the child behind the drawing.</p><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group</p></div>
+        </div>
+      </article>
     </div>
-    <img src="img/trophy.webp" alt="African Cristal Festival trophy">
   </div>
 
   <div class="inner recog">
@@ -2175,6 +2232,22 @@ var CASES=[{"id": "kyufi", "brand": "Kyufi", "title": "Ana w Kyufi hkeya", "kind
     w.addEventListener('click',function(){ var o=k.classList.toggle('open'); lock();
       w.setAttribute('aria-expanded',o); w.textContent=o?'Show less':t;
       if(!o) k.scrollIntoView({behavior:'instant',block:'start'}); });
+  })();
+  /* awards: one light at a time */
+  var a=$('awx');
+  if(a) (function(){
+    var B=[].slice.call(a.querySelectorAll('.aw-b')), L=[].slice.call(a.querySelectorAll('.aw-l')), D=[].slice.call(a.querySelectorAll('.aw-p > div')), now='';
+    function lit(n){ now=n; a.classList.toggle('lit',!!n);
+      B.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.n===n); });
+      L.forEach(function(l){ l.classList.remove('tease','hint'); l.classList.toggle('on',l.dataset.n===n); });
+      D.forEach(function(d){ d.classList.toggle('on',d.dataset.n?d.dataset.n===n:!n||d.parentNode.id!=='awp-'+n[0]); }); }
+    B.forEach(function(b,i){
+      b.addEventListener('click',function(){ lit(now===b.dataset.n?'':b.dataset.n); });
+      b.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse'&&now!==b.dataset.n) L[i].classList.add('hint'); });
+      b.addEventListener('pointerleave',function(){ L[i].classList.remove('hint'); }); });
+    /* a quick flicker across the trophies the first time they come into view */
+    if('IntersectionObserver' in window){ var z=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; z.disconnect();
+      if(!now) L.forEach(function(l,i){ l.style.setProperty('--d',.35+i*.22+'s'); l.classList.add('tease'); }); },{threshold:.35}); z.observe(a.querySelector('.aw-ph')); }
   })();
 })();
 </script>
