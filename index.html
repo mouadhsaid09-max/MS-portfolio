@@ -1259,13 +1259,13 @@
 
   /* top bar: scrolls away with the page, the nav moves up with it */
   :root{--nb:38px}
-  .nb{display:flex;align-items:center;height:38px;overflow:hidden;background:var(--coral-btn);color:#fff;position:relative;z-index:201}
-  .nb-t{display:flex;flex:none;animation:slide 60s linear infinite}
-  .nb-t i{display:flex;align-items:center;flex:none;font-style:normal}
-  .nb-t span{font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-  .nb-t svg{width:12px;height:12px;margin:0 26px;fill:currentColor}
-  .nb:hover .nb-t,.nb:focus-visible .nb-t{animation-play-state:paused}
-  .nb:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+  .topbar{display:flex;align-items:center;height:38px;overflow:hidden;background:linear-gradient(90deg,#e0231c 0%,#a81410 16%,#3a0a0a 38%,#0c0c0d 58%,#1d1d20 76%,#4a4a50 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.1);color:#fff;position:relative;z-index:201}
+  .tb-t{display:flex;flex:none;animation:slide 60s linear infinite}
+  .tb-t i{display:flex;align-items:center;flex:none;font-style:normal}
+  .tb-t span{font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .tb-t svg{width:12px;height:12px;margin:0 26px;fill:rgba(255,255,255,.72)}
+  .topbar:hover .tb-t,.topbar:focus-visible .tb-t{animation-play-state:paused}
+  .topbar:focus-visible{outline:2px solid #fff;outline-offset:-4px}
   .nav{top:calc(var(--gap) + var(--nb))}
   .m-menu{top:calc(var(--gap) + 66px + var(--nb));max-height:calc(100svh - 90px - var(--nb))}
   .hero{height:calc(100svh - var(--gap)*2 - var(--nb))}
@@ -1298,12 +1298,14 @@
     .ts-tr .ts:has(.ts-p p + p):not(.open) .ts-p{display:block;max-height:9.2em;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
     .ts-rd{display:block;border:0;background:none;color:var(--coral);font:500 16px/1 var(--sans);letter-spacing:-.015em;padding:0;height:44px;cursor:pointer}
   }
-  @media (prefers-reduced-motion:reduce){.nb-t{animation:none}.lg-one.run .lg-sq li.on img{animation:none}}
-  .nb{margin:calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap)}
+  @media (prefers-reduced-motion:reduce){.tb-t{animation:none}.lg-one.run .lg-sq li.on img{animation:none}}
+  .topbar{margin:calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap)}
   .lg-one{column-gap:clamp(8px,.9vw,14px)}
   .lg-sq{align-self:start;width:100%}
   @media (min-width:761px){.lg-n{padding-left:clamp(18px,4vw,64px)}}
   @media (min-width:761px){.lg-n button{min-height:0}}
+  .tb-t span{letter-spacing:.02em}
+  @media (max-width:760px){.topbar{background:linear-gradient(90deg,#d9201a 0%,#7a100d 24%,#0c0c0d 58%,#3f3f45 100%)}}
 </style>
 </head>
 <body>
@@ -1313,7 +1315,7 @@
   <path d="M50 0 C52.5 29 71 47.5 100 50 C71 52.5 52.5 71 50 100 C47.5 71 29 52.5 0 50 C29 47.5 47.5 29 50 0 Z"/>
 </symbol></svg>
 
-<a class="nb" href="#contact" aria-label="Open for new projects. Get in touch"><span class="nb-t" aria-hidden="true"><i><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg></i><i><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg></i></span></a>
+<a class="topbar" href="#contact" aria-label="Open for new projects. Get in touch"><span class="tb-t" aria-hidden="true"><i><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg></i><i><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg></i></span></a>
 
 <nav class="nav">
   <img src="img/logo.webp" alt="Mouadh Said">
@@ -1385,7 +1387,7 @@
       <p class="ab-sub">Global art director, motion designer and AI post-production guy. Five years across FMCG, retail and broadcast, most recently at INNOV8 Creative Studio and Memac Ogilvy. Freelance, on retainer or by project.</p>
     </div>
     <div class="ab-4">
-      <article class="ac k"><span class="ac-t">Art direction</span><div class="ac-m"><h3>Brand systems that hold across fifty assets</h3><p>Campaigns, outdoor, packaging and social that stay one brand.</p></div></article>
+      <article class="ac k"><div class="ac-v"><img src="hero/a-art.webp" width="540" height="660" alt="" decoding="async"></div><span class="ac-t">Art direction</span><div class="ac-m"><h3>Brand systems that hold across fifty assets</h3><p>Campaigns, outdoor, packaging and social that stay one brand.</p></div></article>
       <article class="ac k"><div class="ac-v"><img src="hero/a-hst2.webp" alt="" decoding="async" loading="lazy"><video class="lv" data-src="hero/a-hst2.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><span class="ac-t">Motion</span><button class="vgo ac-p" type="button" data-g="about" data-v="hst2" data-t="Habibi Downtown: Time stretches with the sound" aria-label="Play Habibi Downtown: Time stretches with the sound"><img src="vid/hst2.webp" width="618" height="1100" alt="" hidden><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></button><div class="ac-m"><h3>Motion that gives a brand its pace</h3><p>Title animation, social motion and edits.</p></div></article>
       <article class="ac k"><div class="ac-v"><img src="hero/a-carrefour.webp" alt="" decoding="async" loading="lazy"><video class="lv" data-src="hero/a-carrefour.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><span class="ac-t">AI post</span><button class="vgo ac-p" type="button" data-g="about" data-v="carrefour" data-t="Carrefour: 25 years, a film of memories" aria-label="Play Carrefour: 25 years, a film of memories"><img src="vid/carrefour.webp" width="614" height="1100" alt="" hidden><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></button><div class="ac-m"><h3>AI films taken to the final edit</h3><p>From the first frame to the last cut.</p></div></article>
       <article class="ac g"><span class="ac-t">Six countries</span><div class="ac-m"><h3>Social media and campaigns across six countries</h3><p>Tunisia, France, Belgium, the Netherlands, the UAE and the USA.</p></div></article>
@@ -2458,7 +2460,7 @@ var CASES=[{"id": "kyufi", "brand": "Kyufi", "title": "Ana w Kyufi hkeya", "kind
 
 /* top bar: the nav follows it off the screen */
 (function(){
-  var b=document.querySelector('.nb'), R=document.documentElement, was=-1, go=document.querySelector('.nav .cta'); if(!b) return;
+  var b=document.querySelector('.topbar'), R=document.documentElement, was=-1, go=document.querySelector('.nav .cta'); if(!b) return;
   function f(){ var h=Math.max(0,Math.min(38,38-scrollY)); if(h!==was){ was=h; R.style.setProperty('--nb',h+'px'); } }
   addEventListener('scroll',f,{passive:true}); f();
   if(go) b.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); go.click(); });
