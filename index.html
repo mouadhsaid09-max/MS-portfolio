@@ -215,7 +215,7 @@
          mask-image:linear-gradient(90deg,transparent,#000 5%,#000 90%,transparent)}
   .track ul{display:flex;align-items:center;gap:clamp(24px,3.2vw,54px);width:max-content;
             margin:0;padding:0;list-style:none;animation:slide 42s linear infinite}
-  .trust:hover .track ul,.trust:focus-within .track ul{animation-play-state:paused}
+  @media (hover:hover) and (pointer:fine){.trust:hover .track ul{animation-play-state:paused}}
   .track li{font-size:clamp(16px,1.45vw,22px);font-weight:500;letter-spacing:-.022em;white-space:nowrap;
             color:rgba(246,245,244,.60);transition:color .25s ease}
   .track li:hover{color:var(--ink)}
@@ -1018,8 +1018,8 @@
   .ab-h .wd.lit{color:var(--lite-ink)}
   .nb{white-space:nowrap;text-indent:0}
   .pv{display:inline-block;position:relative;width:1.95em;height:.72em;border-radius:1em;overflow:hidden;vertical-align:middle;top:-.05em;position:relative;
-      background:#0b0b0c;clip-path:inset(0 50% round 1em);transition:clip-path .7s cubic-bezier(.16,1,.3,1)}
-  .pv.lit{clip-path:inset(0 0 round 1em)}
+      background:#0b0b0c;opacity:.35;transition:opacity .5s}
+  .pv.lit{opacity:1}
   .pv img,.pv video,.ac-v img,.ac-v video,.vx-b > img:not([hidden]),.vx-b video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .lv{opacity:0;transition:opacity .3s}.lv.ok{opacity:1}
   .ab-sub{margin:clamp(18px,2vw,30px) 0 0 26%;max-width:46ch;font-size:clamp(15.5px,1.1vw,17px);line-height:1.5;letter-spacing:-.012em;color:var(--lite-dim)}
@@ -1277,7 +1277,8 @@
   .tb-t i{display:flex;align-items:center;flex:none;font-style:normal}
   .tb-t span{font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
   .tb-t svg{width:12px;height:12px;margin:0 26px;fill:rgba(255,255,255,.72)}
-  .topbar:hover .tb-t,.topbar:focus-visible .tb-t{animation-play-state:paused}
+  .topbar:focus-visible .tb-t{animation-play-state:paused}
+  @media (hover:hover) and (pointer:fine){.topbar:hover .tb-t{animation-play-state:paused}}
   .topbar:focus-visible{outline:2px solid #fff;outline-offset:-4px}
   .nav{top:calc(var(--gap) + var(--nb))}
   .m-menu{top:calc(var(--gap) + 66px + var(--nb));max-height:calc(100svh - 90px - var(--nb))}
@@ -1311,7 +1312,14 @@
     .ts-tr .ts:has(.ts-p p + p):not(.open) .ts-p{display:block;max-height:9.2em;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
     .ts-rd{display:block;border:0;background:none;color:var(--coral);font:500 16px/1 var(--sans);letter-spacing:-.015em;padding:0;height:44px;cursor:pointer}
   }
-  @media (prefers-reduced-motion:reduce){.tb-t{animation:none}.lg-one.run .lg-sq li.on img{animation:none}}
+  @media (max-width:760px){.track ul{animation-duration:60s}}
+  /* six countries card: a wall of small social posts drifting up */
+  .ac-w > div{padding:0 8px;animation:wall 70s linear infinite}
+  .ac-w img,.ac-v.ac-w img{position:static;display:block;width:100%;height:auto;object-fit:fill}
+  @keyframes wall{to{transform:translateY(-50%)}}
+  .ac.g .ac-v::after{inset:62% 0 -1px;background:linear-gradient(transparent,#dfdedc)}
+  .ac.g .ac-t{color:#fff}
+  @media (prefers-reduced-motion:reduce){.ac-w > div{animation:none}.tb-t{animation:none}.lg-one.run .lg-sq li.on img{animation:none}}
   .topbar{margin:calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap)}
   .lg-one{column-gap:clamp(8px,.9vw,14px)}
   .lg-sq{align-self:start;width:100%}
@@ -1403,7 +1411,7 @@
       <article class="ac k"><div class="ac-v"><img src="hero/a-osan.webp" width="540" height="660" alt="" decoding="async"><video class="lv" data-src="hero/a-osan.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><span class="ac-t">Art direction</span><div class="ac-m"><h3>Brand systems that hold across fifty assets</h3><p>Campaigns, outdoor, packaging and social that stay one brand.</p></div></article>
       <article class="ac k"><div class="ac-v"><img src="hero/a-hst2.webp" alt="" decoding="async" loading="lazy"><video class="lv" data-src="hero/a-hst2.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><span class="ac-t">Motion</span><button class="vgo ac-p" type="button" data-g="about" data-v="hst2" data-t="Habibi Downtown: Time stretches with the sound" aria-label="Play Habibi Downtown: Time stretches with the sound"><img src="vid/hst2.webp" width="618" height="1100" alt="" hidden><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></button><div class="ac-m"><h3>Motion that gives a brand its pace</h3><p>Title animation, social motion and edits.</p></div></article>
       <article class="ac k"><div class="ac-v"><img src="hero/a-carrefour.webp" alt="" decoding="async" loading="lazy"><video class="lv" data-src="hero/a-carrefour.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><span class="ac-t">AI post</span><button class="vgo ac-p" type="button" data-g="about" data-v="carrefour" data-t="Carrefour: 25 years, a film of memories" aria-label="Play Carrefour: 25 years, a film of memories"><img src="vid/carrefour.webp" width="614" height="1100" alt="" hidden><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></button><div class="ac-m"><h3>AI films taken to the final edit</h3><p>From the first frame to the last cut.</p></div></article>
-      <article class="ac g"><span class="ac-t">Six countries</span><div class="ac-m"><h3>Social media and campaigns across six countries</h3><p>Tunisia, France, Belgium, the Netherlands, the UAE and the USA.</p></div></article>
+      <article class="ac g"><div class="ac-v ac-w" aria-hidden="true"><div><img src="hero/posts.webp" width="632" height="1738" alt="" decoding="async"><img src="hero/posts.webp" width="632" height="1738" alt="" decoding="async"></div></div><span class="ac-t">Six countries</span><div class="ac-m"><h3>Social media and campaigns across six countries</h3><p>Tunisia, France, Belgium, the Netherlands, the UAE and the USA.</p></div></article>
     </div>
   </div>
 </section>
