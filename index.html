@@ -1198,7 +1198,10 @@
 
   /* reach: kinetic headline, counting numbers, campaign KPIs */
   .kt{max-width:none;font-size:clamp(46px,7.4vw,124px);line-height:1}
-  #figures .figrow{margin-top:clamp(36px,4.6vw,76px)}
+  #figures .figrow{margin-top:clamp(36px,4.6vw,76px);grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:start;gap:34px clamp(18px,2.4vw,40px)}
+  #figures .figrow .num{font-size:clamp(50px,6.5vw,112px)}
+  #figures .figrow small{max-width:24ch;line-height:1.5}
+  @media (max-width:900px){#figures .figrow{grid-template-columns:1fr 1fr;justify-content:stretch}}
   .kt-l,.kt-w{display:block}
   .kt-l{overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
   .kt-l i{display:inline-block;font-style:normal}
@@ -1212,33 +1215,46 @@
   .kt-w b.off{transform:translateY(-115%)}
   .ct{display:inline-block}
   .ct.run{font-variant-numeric:tabular-nums}
-  .kp-n span:not(.ct){font-size:.36em;letter-spacing:-.03em}
-  .kp{display:grid;grid-template-columns:7fr 5fr;gap:10px;margin-top:clamp(40px,5vw,84px)}
-  .kp article{display:flex;flex-direction:column;border-radius:22px;padding:clamp(24px,2.8vw,44px);background:rgba(255,255,255,.055)}
+  .kp{display:grid;gap:10px;margin-top:clamp(40px,5vw,84px)}
+  .kp article{border-radius:22px;padding:clamp(22px,2.8vw,44px);background:rgba(255,255,255,.055);transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}
+  .kp h3{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.025em;line-height:1.3}
+  .kp-n{font-weight:500;letter-spacing:-.055em;line-height:1;white-space:nowrap}
+  .kp-t{margin-top:8px;max-width:56ch;font-size:clamp(16px,1.2vw,18px);line-height:1.45;letter-spacing:-.012em;color:rgba(246,245,244,.76)}
   .kp .kp-b{background:var(--coral-btn);color:#fff}
-  .kp h3{font-size:clamp(17px,1.4vw,20px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
-  .kp h3 em{display:block;font-style:normal;font-weight:400;color:var(--dim)}
-  .kp-b .kp-t{color:#fff}
-  .kp-n{margin:auto 0 0;padding-top:clamp(36px,5vw,84px);font-size:clamp(64px,8.6vw,146px);font-weight:500;letter-spacing:-.055em;line-height:.9;white-space:nowrap}
-  .kp-b .kp-n{font-size:clamp(50px,9vw,154px)}
-  .kp-t{margin-top:18px;max-width:40ch;font-size:clamp(16px,1.2vw,18px);line-height:1.45;letter-spacing:-.012em;color:rgba(246,245,244,.76)}
-  .kp-r{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-  .kp-r .kp-n{margin:0}
-  .kp-c{display:flex;align-items:flex-end;gap:8px;height:clamp(120px,13vw,200px)}
-  .kp-c i{position:relative;width:clamp(48px,5vw,76px);height:var(--h);border-radius:12px;background:rgba(255,255,255,.16);font-style:normal;transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.16,1,.3,1) .25s}
-  .kp-c .up{background:var(--coral);transition-delay:.45s}
-  .kp-c span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:16px;letter-spacing:-.02em;color:#fff}
-  .kp-c .up span{color:#111}
-  .js .kp:not(.go) .kp-c i{transform:scaleY(0)}
+  .kp-b .kp-n{margin:clamp(34px,6vw,104px) 0 clamp(14px,1.6vw,26px);font-size:clamp(44px,16.2vw,300px)}
+  .kp-b .kp-n > span{display:flex;align-items:flex-end}
+  .kp-b .kp-n em{margin-left:.32em;font-style:normal;font-size:.26em;letter-spacing:-.03em;line-height:1.5}
+  .kp-b .kp-t{color:#fff;margin:0}
+  .od{display:block;height:1em;overflow:hidden;padding:0 .07em;margin:0 -.07em}
+  .od i{display:block;height:1em;line-height:1;font-style:normal;text-align:center}
+  .od b{display:block;font-weight:inherit;will-change:transform}
+  .od-c{margin-left:-.02em}
+  .kp .kp-a{display:flex;align-items:center;gap:clamp(20px,4vw,64px);transition-delay:.08s}
+  .kp-a .kp-n{font-size:clamp(56px,6.6vw,112px)}
   .js .kp:not(.go) article{opacity:0;transform:translateY(28px)}
-  .kp article{transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}
-  .kp .kp-a{transition-delay:.08s}
-  @media (max-width:900px){.kp{grid-template-columns:1fr}}
-  @media (prefers-reduced-motion:reduce){.kt *,.kp *{transition:none!important}}
+  .duo.one{grid-template-columns:1fr}
+  .duo.one .d{min-height:clamp(280px,30vw,460px)}
+  /* common questions */
+  .fq{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,96px);align-items:start}
+  .fq-l{border-top:1px solid rgba(11,11,12,.16)}
+  .fq details{border-bottom:1px solid rgba(11,11,12,.16);interpolate-size:allow-keywords}
+  .fq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:18px 0;cursor:pointer;list-style:none;font-size:clamp(19px,1.7vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.25}
+  .fq summary::-webkit-details-marker{display:none}
+  .fq summary:hover{color:var(--coral-lo)}
+  .fq summary i{position:relative;flex:none;width:18px;height:18px}
+  .fq summary i::before,.fq summary i::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:currentColor;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+  .fq summary i::after{transform:rotate(90deg)}
+  .fq details[open] summary i::after{transform:none}
+  .fq p{max-width:58ch;padding-bottom:26px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;letter-spacing:-.012em;color:rgba(11,11,12,.72)}
+  .fq details::details-content{height:0;overflow:clip;transition:height .45s cubic-bezier(.16,1,.3,1),content-visibility .45s allow-discrete}
+  .fq details[open]::details-content{height:auto}
+  @media (max-width:900px){.fq{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.kt *,.kp *,.fq *,.fq details::details-content{transition:none!important}}
   .rouhi dt{display:flex;align-items:center;white-space:nowrap}
   .r-so{display:inline-flex;gap:9px;margin-left:14px}
   .r-so svg{width:22px;height:22px;fill:#fff}
   @media (max-width:760px){.r-so{gap:6px;margin-left:9px}.r-so svg{width:17px;height:17px}}
+  #figures,#questions{overflow:clip}
 </style>
 </head>
 <body>
@@ -1673,15 +1689,7 @@
 </section>
 
 <!-- ============ 04 DUO ============ -->
-<div class="duo rv">
-  <div class="l stat" tabindex="0">
-    <span class="pill">Reach <b>03</b></span>
-    <div>
-      <div class="num grad statnum" style="font-size:clamp(60px,9vw,150px)"><span class="ct" data-to="89" data-d="0">89</span>M</div>
-      <span class="statsub">Monthly views</span>
-      <p class="body" style="margin-top:14px">Monthly views on posts I made, video and static images together.</p>
-    </div>
-  </div>
+<div class="duo one rv">
   <div class="d">
     <div class="wash" aria-hidden="true"><b style="width:40vw;height:32vw;right:-12vw;bottom:-16vw;background:radial-gradient(circle,var(--red),transparent 68%);opacity:.45"></b></div>
     <span class="pill" style="position:relative;z-index:2;align-self:flex-start">Approach <b>04</b></span>
@@ -1753,22 +1761,19 @@
   </div>
   <div class="inner figrow">
     <div><span class="rtag">Reach</span><div class="num grad">+<span class="ct" data-to="23" data-d="0">23</span>M</div><small>Total YouTube views with creators</small></div>
+    <div><span class="rtag">Monthly</span><div class="num grad"><span class="ct" data-to="89" data-d="0">89</span>M</div><small>Views on posts I made, video and static</small></div>
     <div><span class="rtag">Tenure</span><div class="num grad">0<span class="ct" data-to="5" data-d="0">5</span>+</div><small>Years in industry</small></div>
     <div><span class="rtag">Awarded</span><div class="num grad">&times;<span class="ct" data-to="4" data-d="0">4</span></div><small>Gold, African Cristal and Luum</small></div>
   </div>
   <div class="inner kp" id="kp">
     <article class="kp-b">
-      <h3>Sales for DTC brands</h3>
-      <p class="kp-n"><span class="ct" data-to="700000" data-d="0" data-s=",">700,000</span> <span>TND</span></p>
-      <p class="kp-t">Generated for my clients, DTC brands that sold using my content.</p>
+      <h3>Sales generated for my clients</h3>
+      <p class="kp-n" role="img" aria-label="More than 700,000 Tunisian dinars"><span aria-hidden="true"><span class="od-s">+</span><span class="od"><i>7</i></span><span class="od"><i>0</i></span><span class="od"><i>0</i></span><span class="od-c">,</span><span class="od"><i>0</i></span><span class="od"><i>0</i></span><span class="od"><i>0</i></span><em>TND</em></span></p>
+      <p class="kp-t">DTC brands sold using my content: viral ideas, videos and static images.</p>
     </article>
     <article class="kp-a">
-      <h3>Return on investment</h3>
-      <div class="kp-r">
-        <p class="kp-n"><span class="ct" data-to="30" data-d="0">30</span>%</p>
-        <div class="kp-c" aria-hidden="true"><i style="--h:77%"><span>In</span></i><i class="up" style="--h:100%"><span>Back</span></i></div>
-      </div>
-      <p class="kp-t">From my viral ideas, in video and static images.</p>
+      <p class="kp-n">+<span class="ct" data-to="30" data-d="0">30</span>%</p>
+      <div><h3>Sales growth</h3><p class="kp-t">For my clients, from my viral ideas in video and static images.</p></div>
     </article>
   </div>
 </section>
@@ -1833,6 +1838,22 @@
         <blockquote><p class="ts-l">&ldquo;Working with Mouadh on Rouhi Podcast set a high bar⁠—⁠and honestly, he’s still my first call whenever a campaign feels vague or needs a clearer creative direction.</p><div class="ts-p"><p>He brings a rare mix of bold visual taste, sharp strategic clarity, and real technical speed. Whether we’re untangling an early concept or delivering motion assets on a tight timeline, he elevates every frame without overcomplicating the process.&rdquo;</p></div></blockquote>
         <figcaption><i class="ts-i" aria-hidden="true">MJ</i><span><b>Mouhamed Jalel</b>CEO, Vinyl</span></figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block light rv" id="questions">
+  <div class="inner fq">
+    <h2 class="h2">Common <em>questions</em>.</h2>
+    <div class="fq-l">
+      <details name="fq" open><summary>What do you do exactly?<i aria-hidden="true"></i></summary><p>Art direction, motion design and AI post-production. That covers campaigns, social posts, brand identity and packaging, title sequences, and podcast or series content.</p></details>
+      <details name="fq"><summary>Do you make both the static visuals and the video?<i aria-hidden="true"></i></summary><p>Yes. The still and the moving version come from the same hand, so nothing gets lost in a handoff between two people.</p></details>
+      <details name="fq"><summary>How do you use AI?<i aria-hidden="true"></i></summary><p>For image, video and music, as a tool and not a shortcut. I take AI films from the first frame to the final edit, with the same art direction as any other piece.</p></details>
+      <details name="fq"><summary>Can you work with our in-house team or agency?<i aria-hidden="true"></i></summary><p>Yes. I work as a freelance lead or embedded with your team, on retainer or by project.</p></details>
+      <details name="fq"><summary>How does a project run?<i aria-hidden="true"></i></summary><p>You send a brief. I come back with two or three routes on paper, we choose one, I build the master asset, then I produce every size, language and cutdown from it.</p></details>
+      <details name="fq"><summary>What do I receive at the end?<i aria-hidden="true"></i></summary><p>Packaged final files, plus templates so your team can keep producing without me.</p></details>
+      <details name="fq"><summary>Which brands and countries have you worked with?<i aria-hidden="true"></i></summary><p>FMCG, retail, broadcast and DTC brands across Tunisia, France, Belgium, the Netherlands, the UAE and the USA.</p></details>
+      <details name="fq"><summary>How do we start?<i aria-hidden="true"></i></summary><p>Send me what you are building by WhatsApp or email. I will tell you honestly whether I am the right fit.</p></details>
     </div>
   </div>
 </section>
@@ -2361,6 +2382,13 @@ var CASES=[{"id": "kyufi", "brand": "Kyufi", "title": "Ana w Kyufi hkeya", "kind
   var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ o.unobserve(e.target); run(e.target); } }); },{threshold:.6});
   N.forEach(function(n){ o.observe(n); });
   if(K){ var k=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ K.classList.add('go'); k.disconnect(); } },{threshold:.08}); k.observe(K); }
+  /* the sales figure rolls into place digit by digit */
+  var O=[].slice.call(document.querySelectorAll('.od'));
+  if(O.length&&O[0].animate){ O.forEach(function(d){ var c=d.firstChild, to=+c.textContent, h=''; for(var q=0;q<=20+to;q++) h+='<i>'+q%10+'</i>';
+      var b=document.createElement('b'); b.innerHTML=h; d.style.width=d.getBoundingClientRect().width+'px'; d.style.boxSizing='border-box'; b.dataset.k=20+to; d.replaceChild(b,c); });
+    var box=O[0].closest('.kp-n'), od=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; od.disconnect();
+      O.forEach(function(d,i){ var b=d.firstChild, a=b.animate([{transform:'translateY(0)'},{transform:'translateY(-'+b.dataset.k+'em)'}],{duration:1500+i*190,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+        a.onfinish=function(){ d.innerHTML='<i>'+b.dataset.k%10+'</i>'; d.style.width=''; }; }); },{threshold:.5}); od.observe(box); }
   if(T){ var W=[].slice.call(T.querySelectorAll('.kt-w b')), at=0, left=0, id=0;
     function next(){ if(left--<=0){ clearInterval(id); id=0; return; }
       var a=W[at]; at=(at+1)%W.length; W.forEach(function(w){ if(w!==a) w.classList.remove('off'); });
