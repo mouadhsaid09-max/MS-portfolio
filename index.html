@@ -1218,25 +1218,22 @@
   .kp .kp-b{background:var(--coral-btn);color:#fff}
   .kp h3{font-size:clamp(17px,1.4vw,20px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
   .kp h3 em{display:block;font-style:normal;font-weight:400;color:var(--dim)}
-  .kp-b h3 em,.kp-b .kp-t{color:#fff}
+  .kp-b .kp-t{color:#fff}
   .kp-n{margin:auto 0 0;padding-top:clamp(36px,5vw,84px);font-size:clamp(64px,8.6vw,146px);font-weight:500;letter-spacing:-.055em;line-height:.9;white-space:nowrap}
-  .kp-b .kp-n{font-size:clamp(56px,6.6vw,112px)}
+  .kp-b .kp-n{font-size:clamp(50px,9vw,154px)}
   .kp-t{margin-top:18px;max-width:40ch;font-size:clamp(16px,1.2vw,18px);line-height:1.45;letter-spacing:-.012em;color:rgba(246,245,244,.76)}
-  .kp-bar{margin-top:24px;height:40px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-  .kp-bar i{display:flex;align-items:center;justify-content:flex-end;width:36.6%;min-width:124px;height:100%;padding:0 16px;border-radius:99px;background:#f6f5f4;color:#111;font-style:normal;transition:width 1.6s cubic-bezier(.16,1,.3,1) .15s}
-  .kp-bar b{font-size:16px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
-  .js .kp:not(.go) .kp-bar i{width:0}
-  .kp-l{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .kp-l li{display:flex;flex-direction:column;border-radius:22px;padding:clamp(20px,2vw,32px);background:rgba(255,255,255,.055)}
-  .kp-l b{font-size:clamp(38px,4vw,66px);font-weight:500;letter-spacing:-.05em;line-height:1;white-space:nowrap}
-  .kp-l span:not(.ct){margin-top:14px;font-size:clamp(16px,1.2vw,18px);line-height:1.35;letter-spacing:-.012em}
-  .kp-l small{margin-top:auto;padding-top:14px;font-size:16px;letter-spacing:-.012em;color:var(--dim)}
-  .kp-s{grid-column:1/-1;margin-top:14px;font-size:16px;line-height:1.45;letter-spacing:-.012em;color:var(--dim)}
-  .kp-s a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  .js .kp:not(.go) article,.js .kp:not(.go) li{opacity:0;transform:translateY(28px)}
-  .kp article,.kp li{transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}
-  .kp .kp-b{transition-delay:.08s}.kp li:nth-child(2){transition-delay:.07s}.kp li:nth-child(3){transition-delay:.14s}.kp li:nth-child(4){transition-delay:.21s}
-  @media (max-width:900px){.kp{grid-template-columns:1fr}.kp-l{grid-template-columns:1fr 1fr}}
+  .kp-r{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .kp-r .kp-n{margin:0}
+  .kp-c{display:flex;align-items:flex-end;gap:8px;height:clamp(120px,13vw,200px)}
+  .kp-c i{position:relative;width:clamp(48px,5vw,76px);height:var(--h);border-radius:12px;background:rgba(255,255,255,.16);font-style:normal;transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.16,1,.3,1) .25s}
+  .kp-c .up{background:var(--coral);transition-delay:.45s}
+  .kp-c span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:16px;letter-spacing:-.02em;color:#fff}
+  .kp-c .up span{color:#111}
+  .js .kp:not(.go) .kp-c i{transform:scaleY(0)}
+  .js .kp:not(.go) article{opacity:0;transform:translateY(28px)}
+  .kp article{transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}
+  .kp .kp-a{transition-delay:.08s}
+  @media (max-width:900px){.kp{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){.kt *,.kp *{transition:none!important}}
   .rouhi dt{display:flex;align-items:center;white-space:nowrap}
   .r-so{display:inline-flex;gap:9px;margin-left:14px}
@@ -1751,7 +1748,7 @@
   </div>
   <div class="sno">Numbers / 06</div>
   <div class="inner top-row">
-    <h2 class="h2 kt" id="kt" aria-label="Work that gets seen, shared, sold out and awarded."><span aria-hidden="true"><span class="kt-l"><i style="--i:0">Work</i> <i style="--i:1">that</i> <i style="--i:2">gets</i></span><span class="kt-w"><b class=on>seen.</b><b>shared.</b><b>sold out.</b><b>awarded.</b></span></span></h2>
+    <h2 class="h2 kt" id="kt" aria-label="Work that gets seen, shared, results and awarded."><span aria-hidden="true"><span class="kt-l"><i style="--i:0">Work</i> <i style="--i:1">that</i> <i style="--i:2">gets</i></span><span class="kt-w"><b class=on>seen.</b><b>shared.</b><b>results.</b><b>awarded.</b></span></span></h2>
     <span class="pill">By the numbers <b>06</b></span>
   </div>
   <div class="inner figrow">
@@ -1760,24 +1757,19 @@
     <div><span class="rtag">Awarded</span><div class="num grad">&times;<span class="ct" data-to="4" data-d="0">4</span></div><small>Gold, African Cristal and Luum</small></div>
   </div>
   <div class="inner kp" id="kp">
-    <article class="kp-a">
-      <h3>Vit’Up Cup <em>views across the campaign</em></h3>
-      <p class="kp-n"><span class="ct" data-to="7.2" data-d="1">7.2</span>M</p>
-      <div class="kp-bar" role="img" aria-label="37% of the views were earned"><i><b><span class="ct" data-to="37" data-d="0">37</span>% earned</b></i></div>
-      <p class="kp-t">2.6M of those views came from football media that were never paid.</p>
-    </article>
     <article class="kp-b">
-      <h3>Drawn By <em>media value earned</em></h3>
-      <p class="kp-n"><span class="ct" data-to="25000" data-d="0" data-s=",">25,000</span> <span>TND</span></p>
-      <p class="kp-t">From zero paid media: 14 articles, 1 TV and 4 radio mentions.</p>
+      <h3>Sales for DTC brands</h3>
+      <p class="kp-n"><span class="ct" data-to="700000" data-d="0" data-s=",">700,000</span> <span>TND</span></p>
+      <p class="kp-t">Generated for my clients, DTC brands that sold using my content.</p>
     </article>
-    <ul class="kp-l">
-      <li><b><span class="ct" data-to="3" data-d="0">3</span>M</b><span>Tunisians reached in 72 hours</span><small>Drawn By</small></li>
-      <li><b><span class="ct" data-to="4" data-d="0">4</span> days</b><span>for the whole collection to sell out</span><small>Drawn By</small></li>
-      <li><b><span class="ct" data-to="170" data-d="0">170</span>K</b><span>engagements</span><small>Vit’Up Cup</small></li>
-      <li><b><span class="ct" data-to="15" data-d="0">15</span></b><span>major creators asked to join, unpaid</span><small>Vit’Up Cup</small></li>
-    </ul>
-    <p class="kp-s">Campaign results as reported in the Vit’Up Cup and Drawn By case films, made with Ealan Group. <a href="#awards">Watch the films</a></p>
+    <article class="kp-a">
+      <h3>Return on investment</h3>
+      <div class="kp-r">
+        <p class="kp-n"><span class="ct" data-to="30" data-d="0">30</span>%</p>
+        <div class="kp-c" aria-hidden="true"><i style="--h:77%"><span>In</span></i><i class="up" style="--h:100%"><span>Back</span></i></div>
+      </div>
+      <p class="kp-t">From my viral ideas, in video and static images.</p>
+    </article>
   </div>
 </section>
 
