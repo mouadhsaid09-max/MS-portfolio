@@ -1150,21 +1150,34 @@
   .aw-b:hover span{color:#fff;background:rgba(10,10,10,.85)}
   .aw-b[aria-pressed=true] span{background:#fff;color:#111}
   .aw-p{flex:1;display:grid;padding:clamp(18px,2vw,30px) clamp(20px,2.6vw,42px) clamp(28px,3vw,46px)}
-  .aw-p > div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
-  .aw-p > div.on{visibility:visible;opacity:1;transition:opacity .5s .12s}
-  .aw-p > div > *{transform:translateY(16px);transition:transform .25s}
-  .aw-p > div.on > *{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1) .1s}
-  .aw-p > div.on > * + *{transition-delay:.17s}
+  .aw-p > div{grid-area:1/1;display:none}
+  .aw-p > div.on{display:block}
+  .aw-p > div.on > *{animation:awUp .8s cubic-bezier(.16,1,.3,1) both}
+  .aw-p > div.on > * + *{animation-delay:.07s}
+  .aw-p > div.on > * + * + *{animation-delay:.13s}
+  @keyframes awUp{from{opacity:0;transform:translateY(16px)}}
   .aw-p h4{font-size:clamp(38px,4.8vw,76px);font-weight:500;letter-spacing:-.05em;line-height:.95}
   .aw-p .aw-r h4{font-size:clamp(76px,10.4vw,168px);letter-spacing:-.06em;line-height:.86;white-space:nowrap}
   .aw-w{margin-top:12px;font-size:clamp(17px,1.4vw,20px);line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
   .aw-w em{display:block;font-style:normal;color:var(--awc)}
   .aw-f{--awc:var(--coral)} .aw-f + .aw-f{--awc:#e9bf6a}
   .aw-t{margin-top:18px;max-width:46ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5;letter-spacing:-.012em;color:rgba(246,245,244,.76)}
+  .aw-n{margin-top:20px;display:flex;align-items:center;gap:16px}
+  .aw-n b{flex:none;font-size:clamp(34px,3.1vw,50px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--awc);white-space:nowrap}
+  .aw-n span{max-width:26ch;font-size:16px;line-height:1.35;letter-spacing:-.012em;color:var(--ink)}
+  .aw-v{display:flex;align-items:center;gap:18px;width:100%;margin-top:22px;padding:0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:14px}
+  .aw-v:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .aw-vi{position:relative;flex:none;width:min(56%,300px);aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+  .aw-vi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .aw-v:hover img{transform:scale(1.04)}
+  .aw-vi .reel-play{position:absolute;right:10px;bottom:10px;left:auto;top:auto;width:42px;height:42px;background:#fff;border:0}
+  .aw-vi .reel-play svg{width:14px;height:14px;fill:#0b0b0c}
+  .aw-vt{font-size:clamp(17px,1.3vw,19px);line-height:1.3;letter-spacing:-.02em}
+  .aw-vt em{display:block;margin-top:4px;font-style:normal;color:var(--dim)}
   .aw-p .aw-c{margin-top:18px;font-size:16px;line-height:1.4;letter-spacing:-.012em;color:var(--dim)}
   .js .awx + .recog{margin-top:clamp(56px,7vw,110px)}
   @media (max-width:760px){.aw-g{grid-template-columns:1fr}.aw-f + .aw-f{border-left:0;border-top:1px solid rgba(255,255,255,.1)}}
-  @media (prefers-reduced-motion:reduce){.aw-l.on,.aw-l.tease{animation:none}.aw-l b,.aw-p > div > *{transition:none}}
+  @media (prefers-reduced-motion:reduce){.aw-l.on,.aw-l.tease{animation:none}.aw-l b{transition:none}.aw-p > div.on > *{animation:none}}
   .ts-g.many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px}
   .ts{border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);padding:clamp(24px,3.6vw,58px);display:grid;gap:clamp(26px,3vw,44px)}
   .ts-l{font-size:clamp(26px,3.5vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1.08;text-wrap:balance;max-width:20ch}
@@ -1173,7 +1186,10 @@
   .ts figcaption{display:flex;align-items:center;gap:16px;font-size:16px;line-height:1.35;letter-spacing:-.012em;color:var(--dim)}
   .ts figcaption img{width:68px;height:68px;border-radius:50%;object-fit:cover}
   .ts figcaption b{display:block;font-size:19px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+  .ts-o{font-size:16px;line-height:1.45;letter-spacing:-.012em;color:var(--dim);max-width:34ch;margin-top:calc(clamp(26px,3vw,44px) * -.4)}
+  .ts .aw-v{margin-top:0}
   .many .ts{align-content:space-between}
+  .many .ts:has(.aw-v){grid-template-rows:auto auto 1fr auto;align-content:stretch}.many .ts:has(.aw-v) .aw-v{align-self:start}
   .many .ts-p{grid-template-columns:1fr}
   .many .ts-l{font-size:clamp(24px,2.3vw,34px)}
   @media (max-width:760px){.ts-p{grid-template-columns:1fr}}
@@ -1713,9 +1729,9 @@
           <button type="button" class="aw-b" data-n="c1" aria-pressed="false" aria-controls="awp-c" aria-label="African Cristal Festival, Gold for Drawn By: turn the light on" style="left:16%;top:22%;width:34%;height:69%"><span>Drawn By</span></button>
           <button type="button" class="aw-b" data-n="c2" aria-pressed="false" aria-controls="awp-c" aria-label="African Cristal Festival, Gold for Vit’Up Cup: turn the light on" style="left:50%;top:22%;width:34%;height:69%"><span>Vit’Up Cup</span></button></div></div>
         <div class="aw-p" id="awp-c" aria-live="polite">
-          <div class="aw-r on"><h4>&times;2 Gold</h4><p class="aw-w">African Cristal Festival</p><p class="aw-t">Tap a trophy to turn its light on.</p></div>
-          <div class="aw-d" data-n="c1"><h4>Drawn By</h4><p class="aw-w">African Cristal Festival <em>Gold, Use of AI</em></p><p class="aw-t">Children living with blood cancers drew their own characters. AI interpreted each drawing without losing what the child had imagined, then 3D modelling and printing turned it into a figurine you can hold.</p><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group</p></div>
-          <div class="aw-d" data-n="c2"><h4>Vit’Up Cup</h4><p class="aw-w">African Cristal Festival <em>Gold, Strategy on Social Media</em></p><p class="aw-t">The social media strategy behind the Vit’Up Cup earned the second Cristal.</p><p class="aw-c">Vit’Up, with Ealan Group</p></div>
+          <div class="aw-r on"><h4>&times;2 Gold</h4><p class="aw-w">African Cristal Festival</p><p class="aw-t">Tap a trophy to turn its light on and watch the film.</p></div>
+          <div class="aw-d" data-n="c1"><h4>Drawn By</h4><p class="aw-w">African Cristal Festival <em>Gold, Use of AI</em></p><p class="aw-n"><b>3M</b> <span>Tunisians reached in 72 hours by influencer stories, with zero paid media</span></p><p class="aw-t">Children living with blood cancers drew their own characters. AI interpreted each drawing without losing what the child had imagined, then 3D modelling and printing turned it into a figurine you can hold.</p><button type="button" class="vgo aw-v" data-g="awc1" data-v="casedrawn" data-t="Drawn By, case film" aria-label="Play the Drawn By case film, 2:22"><span class="aw-vi"><img src="vid/casedrawn.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></span><span class="aw-vt">Watch the case film <em>2:22</em></span></button><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group. Figures from the case film.</p></div>
+          <div class="aw-d" data-n="c2"><h4>Vit’Up Cup</h4><p class="aw-w">African Cristal Festival <em>Gold, Strategy on Social Media</em></p><p class="aw-n"><b>7.2M</b> <span>views, 2.6M of them from football media that were never paid</span></p><p class="aw-t">A drinkable yogurt had to become something Gen Z talks about. The answer put two obsessions, creators and football, into one match. Fifteen major creators who were not on the list asked to join, unpaid.</p><button type="button" class="vgo aw-v" data-g="awc2" data-v="casevitup" data-t="Vit’Up Cup, case film" aria-label="Play the Vit’Up Cup case film, 1:53"><span class="aw-vi"><img src="vid/casevitup.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></span><span class="aw-vt">Watch the case film <em>1:53</em></span></button><p class="aw-c">Vit’Up by Vitalait, with Ealan Group. Figures from the case film.</p></div>
         </div>
       </article>
       <article class="aw-f">
@@ -1725,9 +1741,9 @@
           <button type="button" class="aw-b" data-n="l1" aria-pressed="false" aria-controls="awp-l" aria-label="Luum Awards, Gold for Drawn By: turn the light on" style="left:24%;top:6%;width:25%;height:86%"><span>Drawn By</span></button>
           <button type="button" class="aw-b" data-n="l2" aria-pressed="false" aria-controls="awp-l" aria-label="Luum Awards, Gold for Drawn By: turn the light on" style="left:51%;top:6%;width:25%;height:86%"><span>Drawn By</span></button></div></div>
         <div class="aw-p" id="awp-l" aria-live="polite">
-          <div class="aw-r on"><h4>&times;2 Gold</h4><p class="aw-w">Luum Awards</p><p class="aw-t">Tap a trophy to turn its light on.</p></div>
-          <div class="aw-d" data-n="l1"><h4>Drawn By</h4><p class="aw-w">Luum Awards <em>Gold, Causes</em></p><p class="aw-t">The young patients were presented as artists first. Their figurines went on show in the gallery of Carrefour La Marsa, for every shopper to see.</p><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group</p></div>
-          <div class="aw-d" data-n="l2"><h4>Drawn By</h4><p class="aw-w">Luum Awards <em>Gold, Causes</em></p><p class="aw-t">The second Gold for the same idea. Figurines, T-shirts and stickers were sold for ATGMO, the Tunisian association of bone marrow transplant patients, and each buyer received a few words written by the child behind the drawing.</p><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group</p></div>
+          <div class="aw-r on"><h4>&times;2 Gold</h4><p class="aw-w">Luum Awards</p><p class="aw-t">Tap a trophy to turn its light on and watch the film.</p></div>
+          <div class="aw-d" data-n="l1"><h4>Drawn By</h4><p class="aw-w">Luum Awards <em>Gold, Causes</em></p><p class="aw-n"><b>4 days</b> <span>for the collection to sell out: figurines, T-shirts and stickers</span></p><p class="aw-t">The young patients were presented as artists first. Their figurines went on show in the gallery of Carrefour La Marsa, for every shopper to see.</p><button type="button" class="vgo aw-v" data-g="awl1" data-v="casedrawn" data-t="Drawn By, case film" aria-label="Play the Drawn By case film, 2:22"><span class="aw-vi"><img src="vid/casedrawn.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></span><span class="aw-vt">Watch the case film <em>2:22</em></span></button><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group. Figures from the case film.</p></div>
+          <div class="aw-d" data-n="l2"><h4>Drawn By</h4><p class="aw-w">Luum Awards <em>Gold, Causes</em></p><p class="aw-n"><b>6 months</b> <span>of treatment funded for the children of ATGMO</span></p><p class="aw-t">The second Gold for the same idea. Figurines, T-shirts and stickers were sold for ATGMO, the Tunisian association of bone marrow transplant patients, and each buyer received a few words written by the child behind the drawing.</p><button type="button" class="vgo aw-v" data-g="awl2" data-v="casedrawn" data-t="Drawn By, case film" aria-label="Play the Drawn By case film, 2:22"><span class="aw-vi"><img src="vid/casedrawn.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></span><span class="aw-vt">Watch the case film <em>2:22</em></span></button><p class="aw-c">Carrefour Tunisie, with ATGMO and Ealan Group. Figures from the case film.</p></div>
         </div>
       </article>
     </div>
@@ -1735,10 +1751,14 @@
 
   <div class="inner recog">
     <div class="recog-head"><span>What people say</span><div class="line"></div></div>
-    <div class="ts-g">
+    <div class="ts-g many">
       <figure class="ts">
         <blockquote><p class="ts-l">&ldquo;Mouadh Said has been a key creative pillar of our team.</p><div class="ts-p"><p>As a Senior Motion Designer, he consistently demonstrated a strong blend of conceptual thinking, refined visual sensibility, and technical precision. From transforming bold ideas into impactful visual solutions to collaborating closely with multidisciplinary teams across design, motion, digital, and production, Mouadh has played an essential role in delivering high-quality creative work.</p><p>Mouadh has helped shape not only our visual identity but also our creative standards. He excels in AI-driven image generation, motion experimentation, and creative leadership, leveraging emerging tools and team management to maximize engagement and visual impact. His ability to translate brand vision into clear, engaging, and high-impact visual storytelling has made him a valued asset to the agency and a trusted creative partner to our clients.&rdquo;</p></div></blockquote>
         <figcaption><img src="img/achref.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><span><b>Achref Mejri</b>Head of Digital, Innov8 Creative Agency</span></figcaption>
+      </figure>
+      <figure class="ts">
+        <blockquote><p class="ts-l">&ldquo;Yes, we had great feedback.&rdquo;</p></blockquote><p class="ts-o">On the Vertical launch film. Translated from French: “on a eu des super retours.”</p><button type="button" class="vgo aw-v" data-g="ts-deny" data-v="done" data-t="Vertical, launch film" aria-label="Watch the film: Vertical, launch film"><span class="aw-vi"><img src="vid/done.webp" width="1120" height="630" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span></span><span class="aw-vt">Watch the film <em>75.5K views on X</em></span></button>
+        <figcaption><img src="img/deny.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><span><b>Deny</b>Head of Product, Vertical</span></figcaption>
       </figure>
     </div>
   </div>
@@ -2099,6 +2119,7 @@ var CASES=[{"id": "kyufi", "brand": "Kyufi", "title": "Ana w Kyufi hkeya", "kind
     v.poster=im.src; v.src='vid/'+c.dataset.v+'.mp4';
     v.width=im.getAttribute('width'); v.height=im.getAttribute('height');
     $('vT').textContent=c.dataset.t; $('vC').textContent=(at+1)+' / '+l.length;
+    $('vPrev').style.display=$('vNext').style.display=l.length<2?'none':'';
     var p=v.play(); if(p&&p.catch) p.catch(function(){});
   }
   cards.forEach(function(c){ c.querySelector('button').addEventListener('click',function(){ list=live(); from=null; box.showModal(); show(list.indexOf(c)); }); });
@@ -2243,7 +2264,12 @@ var CASES=[{"id": "kyufi", "brand": "Kyufi", "title": "Ana w Kyufi hkeya", "kind
       L.forEach(function(l){ l.classList.remove('tease','hint'); l.classList.toggle('on',l.dataset.n===n); });
       D.forEach(function(d){ d.classList.toggle('on',d.dataset.n?d.dataset.n===n:!n||d.parentNode.id!=='awp-'+n[0]); }); }
     B.forEach(function(b,i){
-      b.addEventListener('click',function(){ lit(now===b.dataset.n?'':b.dataset.n); });
+      b.addEventListener('click',function(){
+        var g=a.querySelector('.aw-g'), h=g.offsetHeight, y=b.getBoundingClientRect().top;
+        lit(now===b.dataset.n?'':b.dataset.n);
+        /* stacked on a phone: the other panel may close above, so keep the trophy under the finger */
+        var d=b.getBoundingClientRect().top-y; if(Math.abs(d)>1) window.scrollBy({top:d,behavior:'instant'});
+        else if(g.animate&&h!==g.offsetHeight&&!matchMedia('(prefers-reduced-motion:reduce)').matches) g.animate([{height:h+'px'},{height:g.offsetHeight+'px'}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)'}); });
       b.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse'&&now!==b.dataset.n) L[i].classList.add('hint'); });
       b.addEventListener('pointerleave',function(){ L[i].classList.remove('hint'); }); });
     /* a quick flicker across the trophies the first time they come into view */
