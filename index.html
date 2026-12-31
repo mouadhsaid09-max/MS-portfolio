@@ -1121,6 +1121,23 @@
     .js #work:not(.open) .w-more{top:-21vw}
   }
   @media (prefers-reduced-motion:reduce){#work.open .cw{animation:none}}
+
+  /* ---------- awards and testimonials ---------- */
+  .aw{list-style:none;position:relative;z-index:2;margin-top:clamp(24px,3vw,44px);display:grid;gap:0;max-width:470px}
+  .aw li{display:flex;gap:18px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(255,255,255,.15);font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em}
+  .aw b{font-weight:500;color:var(--coral);white-space:nowrap;min-width:5em}
+  .ts-g.many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px}
+  .ts{border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);padding:clamp(24px,3.6vw,58px);display:grid;gap:clamp(26px,3vw,44px)}
+  .ts-l{font-size:clamp(26px,3.5vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1.08;text-wrap:balance;max-width:20ch}
+  .ts-p{margin-top:clamp(20px,2.4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(24px,3vw,48px)}
+  .ts-p p{font-size:clamp(16px,1.2vw,18px);line-height:1.5;letter-spacing:-.012em;color:rgba(246,245,244,.76)}
+  .ts figcaption{display:flex;align-items:center;gap:16px;font-size:16px;line-height:1.35;letter-spacing:-.012em;color:var(--dim)}
+  .ts figcaption img{width:68px;height:68px;border-radius:50%;object-fit:cover}
+  .ts figcaption b{display:block;font-size:19px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+  .many .ts{align-content:space-between}
+  .many .ts-p{grid-template-columns:1fr}
+  .many .ts-l{font-size:clamp(24px,2.3vw,34px)}
+  @media (max-width:760px){.ts-p{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1636,7 +1653,7 @@
   <div class="inner figrow">
     <div><span class="rtag">Reach</span><div class="num grad">+190M</div><small>Total views with YouTube creators</small></div>
     <div><span class="rtag">Tenure</span><div class="num grad">05+</div><small>Years in industry</small></div>
-    <div><span class="rtag">Awarded</span><div class="num grad">&times;3</div><small>African Cristal Festival</small></div>
+    <div><span class="rtag">Awarded</span><div class="num grad">&times;4</div><small>Gold, African Cristal and Luum</small></div>
   </div>
 </section>
 
@@ -1644,31 +1661,27 @@
 <section class="block dark rv" id="awards">
   <div class="sno">Recognition / 07</div>
   <div class="inner top-row">
-    <h2 class="h2" style="max-width:17ch">Awards <em>and references</em>.</h2>
-    <span class="pill">Awards <b>07</b></span>
+    <h2 class="h2" style="max-width:17ch">Awards <em>and testimonials</em>.</h2>
+    <span class="pill">Awards <b>04</b></span>
   </div>
 
   <div class="inner award-hero">
     <div class="wash" aria-hidden="true"><b></b></div>
     <div style="position:relative;z-index:2">
-      <span class="pill">Winner &mdash; African Cristal Festival</span>
-      <h3><span class="grad">&times;3</span> African Cristal<br>Festival awards</h3>
-      <p class="body" style="margin-top:16px;max-width:34ch">Motion presentation, storytelling and campaign development.</p>
+      <span class="pill">Gold winner</span>
+      <h3><span class="grad">&times;4</span> gold awards</h3>
+      <ul class="aw"><li><b>&times;2 Gold</b><span>African Cristal Festival</span></li><li><b>&times;2 Gold</b><span>Luum Awards</span></li></ul>
     </div>
     <img src="img/trophy.webp" alt="African Cristal Festival trophy">
   </div>
 
   <div class="inner recog">
     <div class="recog-head"><span>What people say</span><div class="line"></div></div>
-    <div class="recog-grid">
-      <blockquote class="ref wide">
-        <p>&ldquo;Mouadh has helped shape not only our visual identity but also our creative standards. He excels in AI-driven image generation, motion experimentation, and creative leadership.&rdquo;</p>
-        <cite><b>Achref Mejri</b>Head of Digital &mdash; Innov8 Creative Agency</cite>
-      </blockquote>
-      <div class="ref open">
-        <p>References from clients, agencies and the creators I produce for are available on request.</p>
-        <cite><b>Ask for references</b><a class="reflink" href="mailto:mouadh.said09@gmail.com?subject=Reference%20request">mouadh.said09@gmail.com</a></cite>
-      </div>
+    <div class="ts-g">
+      <figure class="ts">
+        <blockquote><p class="ts-l">&ldquo;Mouadh Said has been a key creative pillar of our team.</p><div class="ts-p"><p>As a Senior Motion Designer, he consistently demonstrated a strong blend of conceptual thinking, refined visual sensibility, and technical precision. From transforming bold ideas into impactful visual solutions to collaborating closely with multidisciplinary teams across design, motion, digital, and production, Mouadh has played an essential role in delivering high-quality creative work.</p><p>Mouadh has helped shape not only our visual identity but also our creative standards. He excels in AI-driven image generation, motion experimentation, and creative leadership, leveraging emerging tools and team management to maximize engagement and visual impact. His ability to translate brand vision into clear, engaging, and high-impact visual storytelling has made him a valued asset to the agency and a trusted creative partner to our clients.&rdquo;</p></div></blockquote>
+        <figcaption><img src="img/achref.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><span><b>Achref Mejri</b>Head of Digital, Innov8 Creative Agency</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
