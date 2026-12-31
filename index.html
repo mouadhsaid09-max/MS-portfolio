@@ -1194,7 +1194,6 @@
   .many .ts-l{font-size:clamp(24px,2.3vw,34px)}
   @media (max-width:760px){.ts-p{grid-template-columns:1fr}}
   .ts-i{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--ink);font-style:normal;font-size:22px;letter-spacing:-.02em}
-  @media (min-width:1080px){.ts-g.many{grid-template-columns:repeat(6,1fr)}.ts-g.many .ts{grid-column:span 2;padding:clamp(24px,2.4vw,40px)}.ts-g.many .ts:nth-child(-n+2){grid-column:span 3;padding:clamp(24px,3.6vw,58px)}.ts-g.many .ts:nth-child(n+3) .ts-l{font-size:clamp(22px,1.8vw,28px);max-width:none}}
 
   /* reach: kinetic headline, counting numbers, campaign KPIs */
   .kt{max-width:none;font-size:clamp(46px,7.4vw,124px);line-height:1}
@@ -1257,6 +1256,54 @@
   #figures,#questions{overflow:clip}
 
   @media (min-width:1100px){.kp{grid-template-columns:1fr 1fr}.kp .kp-b{grid-column:1/-1}.kp .kp-a{gap:clamp(20px,2.4vw,44px)}.kp-a .kp-n{font-size:clamp(56px,5.8vw,100px)}}
+
+  /* top bar: scrolls away with the page, the nav moves up with it */
+  :root{--nb:38px}
+  .nb{display:flex;align-items:center;height:38px;overflow:hidden;background:var(--coral-btn);color:#fff;position:relative;z-index:201}
+  .nb-t{display:flex;flex:none;animation:slide 60s linear infinite}
+  .nb-t i{display:flex;align-items:center;flex:none;font-style:normal}
+  .nb-t span{font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .nb-t svg{width:12px;height:12px;margin:0 26px;fill:currentColor}
+  .nb:hover .nb-t,.nb:focus-visible .nb-t{animation-play-state:paused}
+  .nb:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+  .nav{top:calc(var(--gap) + var(--nb))}
+  .m-menu{top:calc(var(--gap) + 66px + var(--nb));max-height:calc(100svh - 90px - var(--nb))}
+  .hero{height:calc(100svh - var(--gap)*2 - var(--nb))}
+  /* logos: one white square, one logo at a time */
+  .lg-one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,84px);align-items:stretch;margin-top:clamp(26px,3.2vw,48px)}
+  .lg-sq{list-style:none;margin:0;padding:0;position:relative;aspect-ratio:1;border-radius:18px;background:#fff;overflow:hidden;cursor:pointer}
+  .lg-sq li{container-type:inline-size;position:absolute;inset:0;display:grid;place-items:center;visibility:hidden}
+  .lg-sq li.on{visibility:visible}
+  .lg-sq img{width:auto;height:calc(var(--h) * 1.25cqw);max-width:78%;object-fit:contain}
+  .lg-one.run .lg-sq li.on img{animation:lgIn .12s cubic-bezier(.2,.8,.2,1)}
+  @keyframes lgIn{from{opacity:.2;transform:scale(.93)}}
+  .lg-n{display:grid;grid-auto-rows:1fr}
+  .lg-n button{border:0;border-top:1px solid rgba(255,255,255,.14);background:none;color:rgba(246,245,244,.5);font:500 clamp(18px,1.9vw,30px)/1.1 var(--sans);letter-spacing:-.03em;text-align:left;padding:4px 0;min-height:44px;cursor:pointer}
+  .lg-n button:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+  .lg-n button.on,.lg-n button:hover{color:var(--coral)}
+  @media (max-width:760px){.lg-one{grid-template-columns:1fr;gap:16px}.lg-n{grid-template-columns:1fr 1fr;column-gap:16px}.lg-n button{font-size:16px}.lg-n button:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.14)}}
+  /* testimonials: one row moving to the left */
+  .ts-g.many{display:block;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0;overscroll-behavior-x:contain}
+  .ts-g.many::-webkit-scrollbar{display:none}
+  .ts-g.many:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+  .ts-tr{display:flex;gap:10px;width:max-content;padding-left:var(--pad)}
+  .ts-tr .ts{flex:none;margin:0;width:min(84vw,480px);padding:clamp(24px,2.6vw,42px)}
+  .ts-tr .ts-l{max-width:22ch}
+  .ts-stop{border:1px solid rgba(255,255,255,.2);border-radius:99px;background:none;color:var(--ink);font:500 15px/1 var(--sans);letter-spacing:-.01em;padding:0 18px;height:44px;min-width:92px;cursor:pointer}
+  .ts-stop[hidden]{display:none}
+  .ts-stop:hover{background:rgba(255,255,255,.1)}
+  @media (min-width:900px){.ts-tr .ts:has(.ts-p p + p){width:820px}.ts-tr .ts:has(.ts-p p + p) .ts-p{grid-template-columns:1fr 1fr}}
+  .ts-rd{display:none}
+  @media (max-width:899px){
+    .ts-tr .ts:has(.ts-p p + p):not(.open) .ts-p{display:block;max-height:9.2em;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+    .ts-rd{display:block;border:0;background:none;color:var(--coral);font:500 16px/1 var(--sans);letter-spacing:-.015em;padding:0;height:44px;cursor:pointer}
+  }
+  @media (prefers-reduced-motion:reduce){.nb-t{animation:none}.lg-one.run .lg-sq li.on img{animation:none}}
+  .nb{margin:calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap)}
+  .lg-one{column-gap:clamp(8px,.9vw,14px)}
+  .lg-sq{align-self:start;width:100%}
+  @media (min-width:761px){.lg-n{padding-left:clamp(18px,4vw,64px)}}
+  @media (min-width:761px){.lg-n button{min-height:0}}
 </style>
 </head>
 <body>
@@ -1265,6 +1312,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="spark" viewBox="0 0 100 100">
   <path d="M50 0 C52.5 29 71 47.5 100 50 C71 52.5 52.5 71 50 100 C47.5 71 29 52.5 0 50 C29 47.5 47.5 29 50 0 Z"/>
 </symbol></svg>
+
+<a class="nb" href="#contact" aria-label="Open for new projects. Get in touch"><span class="nb-t" aria-hidden="true"><i><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg></i><i><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg><span>Open for new projects</span><svg viewBox="0 0 100 100"><use href="#spark"/></svg></i></span></a>
 
 <nav class="nav">
   <img src="img/logo.webp" alt="Mouadh Said">
@@ -1671,8 +1720,9 @@
     <span class="pill">Logos <b>10</b></span>
   </div>
   <div class="inner">
-    <ul class="lg-grid">
-      <li style="--h:30"><img src="img/logo-pidz.webp" width="540" height="294" alt="Pidz logo" loading="lazy" decoding="async"></li>
+    <div class="lg-one" id="lgOne">
+    <ul class="lg-sq">
+      <li class="on" style="--h:30"><img src="img/logo-pidz.webp" width="540" height="294" alt="Pidz logo" loading="lazy" decoding="async"></li>
       <li style="--h:36"><img src="img/logo-habibti.webp" width="516" height="438" alt="Aand Habibti, Tunisian food logo" loading="lazy" decoding="async"></li>
       <li style="--h:36"><img src="img/logo-jardin.webp" width="432" height="444" alt="Le Jardin Sucré logo" loading="lazy" decoding="async"></li>
       <li style="--h:30"><img src="img/logo-tunibio.webp" width="600" height="312" alt="Tunibio logo" loading="lazy" decoding="async"></li>
@@ -1683,6 +1733,8 @@
       <li style="--h:38"><img src="img/logo-amwal.webp" width="300" height="432" alt="Amwal Real Estate logo" loading="lazy" decoding="async"></li>
       <li style="--h:27"><img src="img/logo-sunarbor.webp" width="786" height="318" alt="Sunarbor logo" loading="lazy" decoding="async"></li>
     </ul>
+    <div class="lg-n" role="group" aria-label="Hold one logo"><button type="button" class=on aria-pressed="false">Pidz</button><button type="button" aria-pressed="false">Aand Habibti</button><button type="button" aria-pressed="false">Le Jardin Sucré</button><button type="button" aria-pressed="false">Tunibio</button><button type="button" aria-pressed="false">Sunset Studio</button><button type="button" aria-pressed="false">Jowia Eyewear</button><button type="button" aria-pressed="false">Casa Pelonero</button><button type="button" aria-pressed="false">Doha Historical Dictionary of Arabic</button><button type="button" aria-pressed="false">Amwal Real Estate</button><button type="button" aria-pressed="false">Sunarbor</button></div>
+    </div>
     <div class="id-grid">
       <figure><img src="img/ark.webp" width="1800" height="1015" alt="ARK Drops of Tunisia logo and packaging" loading="lazy" decoding="async"><figcaption><b>ARK Drops of Tunisia</b> DTC brand and packaging</figcaption></figure>
       <figure><img src="img/cutfusion.webp" width="1800" height="1011" alt="CutFusion Studio logo and website" loading="lazy" decoding="async"><figcaption><b>CutFusion Studio</b> Agency studio and website UI/UX</figcaption></figure>
@@ -1822,8 +1874,8 @@
   </div>
 
   <div class="inner recog">
-    <div class="recog-head"><span>What people say</span><div class="line"></div></div>
-    <div class="ts-g many">
+    <div class="recog-head"><span>What people say</span><div class="line"></div><button type="button" class="ts-stop" id="tsStop" aria-pressed="false" hidden>Pause</button></div>
+    <div class="ts-g many" id="tsRow" tabindex="0" role="region" aria-label="Testimonials"><div class="ts-tr">
       <figure class="ts">
         <blockquote><p class="ts-l">&ldquo;Mouadh Said has been a key creative pillar of our team.</p><div class="ts-p"><p>As a Senior Motion Designer, he consistently demonstrated a strong blend of conceptual thinking, refined visual sensibility, and technical precision. From transforming bold ideas into impactful visual solutions to collaborating closely with multidisciplinary teams across design, motion, digital, and production, Mouadh has played an essential role in delivering high-quality creative work.</p><p>Mouadh has helped shape not only our visual identity but also our creative standards. He excels in AI-driven image generation, motion experimentation, and creative leadership, leveraging emerging tools and team management to maximize engagement and visual impact. His ability to translate brand vision into clear, engaging, and high-impact visual storytelling has made him a valued asset to the agency and a trusted creative partner to our clients.&rdquo;</p></div></blockquote>
         <figcaption><img src="img/achref.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><span><b>Achref Mejri</b>Head of Digital, Innov8 Creative Agency</span></figcaption>
@@ -1844,6 +1896,7 @@
         <blockquote><p class="ts-l">&ldquo;Working with Mouadh on Rouhi Podcast set a high bar⁠—⁠and honestly, he’s still my first call whenever a campaign feels vague or needs a clearer creative direction.</p><div class="ts-p"><p>He brings a rare mix of bold visual taste, sharp strategic clarity, and real technical speed. Whether we’re untangling an early concept or delivering motion assets on a tight timeline, he elevates every frame without overcomplicating the process.&rdquo;</p></div></blockquote>
         <figcaption><i class="ts-i" aria-hidden="true">MJ</i><span><b>Mouhamed Jalel</b>CEO, Vinyl</span></figcaption>
       </figure>
+    </div>
     </div>
   </div>
 </section>
@@ -2401,6 +2454,62 @@ var CASES=[{"id": "kyufi", "brand": "Kyufi", "title": "Ana w Kyufi hkeya", "kind
       void T.offsetWidth; a.className='off'; W[at].className='on'; }
     new IntersectionObserver(function(es){ var on=es[es.length-1].isIntersecting; clearInterval(id); id=0;
       if(on){ T.classList.add('go'); left=W.length*2-1; id=setInterval(next,1900); } },{threshold:.4}).observe(T); }
+})();
+
+/* top bar: the nav follows it off the screen */
+(function(){
+  var b=document.querySelector('.nb'), R=document.documentElement, was=-1, go=document.querySelector('.nav .cta'); if(!b) return;
+  function f(){ var h=Math.max(0,Math.min(38,38-scrollY)); if(h!==was){ was=h; R.style.setProperty('--nb',h+'px'); } }
+  addEventListener('scroll',f,{passive:true}); f();
+  if(go) b.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); go.click(); });
+})();
+/* logos: the next one every 0.3 seconds; pointing at a name or the square holds it */
+(function(){
+  var G=document.getElementById('lgOne'); if(!G) return;
+  var L=[].slice.call(G.querySelectorAll('li')), B=[].slice.call(G.querySelectorAll('button')), S=G.querySelector('ul'),
+      at=0, id=0, seen=false, over=false, held=false, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(k){ L[at].classList.remove('on'); B[at].classList.remove('on'); at=k; L[k].classList.add('on'); B[k].classList.add('on'); }
+  function sync(){ var r=seen&&!over&&!held&&!still; G.classList.toggle('run',r); if(r&&!id) id=setInterval(function(){ show((at+1)%L.length); },300); if(!r){ clearInterval(id); id=0; } }
+  function hold(k){ held=k!==null; B.forEach(function(b,i){ b.setAttribute('aria-pressed',i===k); }); sync(); }
+  [S].concat(B).forEach(function(x,i){
+    x.addEventListener('pointerenter',function(e){ if(e.pointerType!=='mouse') return; if(i&&!held) show(i-1); over=true; sync(); });
+    x.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'){ over=false; sync(); } });
+    x.addEventListener('click',function(){ if(!i){ hold(held?null:at); return; } var same=held&&at===i-1; show(i-1); hold(same?null:i-1); });
+  });
+  if(!('IntersectionObserver' in window)) return;
+  G.querySelectorAll('img').forEach(function(m){ m.loading='eager'; });
+  new IntersectionObserver(function(es){ seen=es[es.length-1].isIntersecting; sync(); },{threshold:.15}).observe(S);
+})();
+/* testimonials: the row drifts to the left, and stops while someone reads, swipes or watches */
+(function(){
+  var V=document.getElementById('tsRow'); if(!V) return;
+  var T=V.firstElementChild, P=document.getElementById('tsStop'), O=[].slice.call(T.children);
+  O.forEach(function(c){ if(c.querySelectorAll('.ts-p p').length<2) return; var b=document.createElement('button'); b.type='button'; b.className='ts-rd'; b.textContent='Read all'; c.querySelector('blockquote').appendChild(b); });
+  T.addEventListener('click',function(e){ var b=e.target.closest('.ts-rd'); if(!b) return; var o=!b.closest('.ts').classList.contains('open');
+    T.querySelectorAll('.ts-rd').forEach(function(x){ x.closest('.ts').classList.toggle('open',o); x.textContent=o?'Read less':'Read all'; }); rest=performance.now()+(o?20000:2500); });
+  var rest=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  O.forEach(function(c){ var k=c.cloneNode(true); k.setAttribute('aria-hidden','true');
+    k.querySelectorAll('button').forEach(function(b){ b.tabIndex=-1; }); k.querySelectorAll('img').forEach(function(m){ m.loading='eager'; });
+    var a=c.querySelector('.vgo'), z=k.querySelector('.vgo'); if(z){ z.removeAttribute('data-g'); z.addEventListener('click',function(){ a.click(); }); }
+    T.appendChild(k); });
+  P.hidden=false;
+  var over=false, down=false, off=false, seen=false, raf=0, last=0, pos=0, mine=-1;
+  function step(t){ raf=0; if(!seen) return; raf=requestAnimationFrame(step);
+    var d=Math.min(50,t-last); last=t; if(V.scrollLeft!==mine) pos=V.scrollLeft;
+    var span=O.length&&T.children[O.length].offsetLeft-O[0].offsetLeft; if(!span) return;
+    if(pos>=span) pos-=span;
+    if(!(over||down||off||t<rest||document.querySelector('dialog[open]'))) pos+=d*.045;
+    else if(V.scrollLeft===mine) return;
+    V.scrollLeft=Math.floor(pos); mine=V.scrollLeft; T.style.transform='translate3d('+(mine-pos)+'px,0,0)'; }
+  V.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') over=true; });
+  V.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') over=false; });
+  V.addEventListener('touchstart',function(){ down=true; },{passive:true});
+  ['touchend','touchcancel'].forEach(function(n){ V.addEventListener(n,function(){ down=false; rest=Math.max(rest,performance.now()+3500); },{passive:true}); });
+  V.addEventListener('wheel',function(e){ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) rest=performance.now()+2500; },{passive:true});
+  V.addEventListener('focusin',function(e){ if(e.target.matches(':focus-visible')) over=true; }); V.addEventListener('focusout',function(){ over=false; });
+  P.addEventListener('click',function(){ off=!off; P.setAttribute('aria-pressed',off); P.textContent=off?'Play':'Pause'; });
+  new IntersectionObserver(function(es){ seen=es[es.length-1].isIntersecting; if(seen&&!raf){ last=performance.now(); raf=requestAnimationFrame(step); } }).observe(V);
 })();
 </script>
 </body>
