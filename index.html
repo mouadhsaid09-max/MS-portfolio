@@ -1327,6 +1327,21 @@
   @media (min-width:761px){.lg-n button{min-height:0}}
   .tb-t span{letter-spacing:.02em}
   @media (max-width:760px){.topbar{background:linear-gradient(90deg,#d9201a 0%,#7a100d 24%,#0c0c0d 58%,#3f3f45 100%)}}
+  /* DTC ads */
+  .dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.7fr);gap:clamp(28px,4vw,72px);align-items:start}
+  .dt-h p{margin-top:clamp(16px,1.6vw,26px);max-width:34ch;font-size:clamp(17px,1.25vw,20px);line-height:1.45;letter-spacing:-.015em;color:rgba(246,245,244,.76)}
+  .dt-h .dt-n{color:var(--ink)}
+  .dt-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+  .dt-b{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:18px;overflow:hidden;background:#2b0512;cursor:pointer}
+  .dt-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .dt-b .reel-play{top:auto;left:auto;right:12px;bottom:12px;width:50px;height:50px;background:#fff;border:0;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .dt-b .reel-play svg{width:16px;height:16px;fill:#0b0b0c}
+  .dt-c h3{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:clamp(18px,1.4vw,22px);font-weight:500;letter-spacing:-.025em;line-height:1.2}
+  .dt-c h3 span{color:var(--dim);font-weight:400}
+  .dt-c p{margin-top:7px;font-size:16px;line-height:1.42;letter-spacing:-.012em;color:rgba(246,245,244,.7)}
+  @media (hover:hover) and (pointer:fine){.dt-b:hover .reel-play{transform:scale(1.1)}}
+  @media (max-width:1000px){.dt{grid-template-columns:minmax(0,1fr)}.dt-h p{max-width:52ch}}
+  @media (max-width:680px){.dt-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}.dt-g::-webkit-scrollbar{display:none}.dt-c{flex:none;width:72vw;scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -1351,7 +1366,7 @@
   <a href="#contact" class="cta">Get in touch<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 </nav>
 
-<div class="m-menu" id="mMenu" hidden><a href="#about">About</a><a href="#screen">TV and podcast</a><a href="#social">Social media</a><a href="#work">Campaigns</a><a href="#motion">Motion and AI</a><a href="#logos">Logo design</a><a href="#capability">Capability</a><a href="#process">Process</a></div>
+<div class="m-menu" id="mMenu" hidden><a href="#about">About</a><a href="#screen">TV and podcast</a><a href="#social">Social media</a><a href="#work">Campaigns</a><a href="#dtc-ads">DTC video ads</a><a href="#motion">Motion and AI</a><a href="#logos">Logo design</a><a href="#capability">Capability</a><a href="#process">Process</a></div>
 
 <!-- ============ 01 HERO ============ -->
 <div class="stage" id="top">
@@ -1636,6 +1651,23 @@
   <div class="w-more"><button type="button" id="wAll" aria-expanded="false">See all 17 campaigns</button></div>
 </section>
 
+<!-- ============ DTC ADS ============ -->
+<section class="block dark rv" id="dtc-ads">
+  <div class="inner dt">
+    <div class="dt-h"><h2 class="h2">DTC <em>video ads</em>.</h2>
+      <p>Vertical ads for OSAN, alcohol-free drinks sold online. Each one runs from hook to product to offer, with the captions and motion graphics built into the edit.</p>
+      <p class="dt-n">Versions in French and Dutch</p></div>
+    <div class="dt-g">
+      <article class="dt-c"><button class="vgo dt-b" type="button" data-g="dtc" data-v="osan" data-t="OSAN: Dry January, DTC ad" aria-label="Play OSAN: Dry January, DTC ad, 0:39"><img src="vid/dtc-a.webp" width="900" height="1600" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
+        <h3>Dry January <span>0:39</span></h3><p>Opens on hosting guests who don’t drink, shows the bottle as the answer, closes on the six-bottle Bubbles Mix.</p></article>
+      <article class="dt-c"><button class="vgo dt-b" type="button" data-g="dtc" data-v="osanc" data-t="OSAN: Price objection, DTC ad" aria-label="Play OSAN: Price objection, DTC ad, 0:34"><img src="vid/dtc-c.webp" width="900" height="1600" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
+        <h3>Price objection <span>0:34</span></h3><p>Opens on “€16.90 for an alcohol-free drink?”, answers it at the table, closes on the Osan Club offer.</p></article>
+      <article class="dt-c"><button class="vgo dt-b" type="button" data-g="dtc" data-v="osand" data-t="OSAN: At the restaurant, DTC ad" aria-label="Play OSAN: At the restaurant, DTC ad, 0:28"><img src="vid/dtc-d.webp" width="900" height="1600" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
+        <h3>At the restaurant <span>0:28</span></h3><p>Pushes the other glasses away, introduces the bottle, then a customer review and the Discovery Set.</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MOTION ============ -->
 <section class="block light rv" id="motion">
   <div class="sno">Motion / 03</div>
@@ -1668,8 +1700,6 @@
       <div class="vc-m"><b>Carrefour</b><span>25 years, the golden cart</span></div></article>
     <article class="vc" data-v="habreel" data-k="Motion design|Video editing|Collage|Event" data-t="Habibi Downtown: Ramadan à Downtown"><button class="vc-b" type="button" aria-label="Play Habibi Downtown: Ramadan à Downtown"><img src="vid/habreel.webp" width="618" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
       <div class="vc-m"><b>Habibi Downtown</b><span>Ramadan à Downtown</span></div></article>
-    <article class="vc" data-v="osan" data-k="Video editing|Talking head|Demo / product presentation" data-t="OSAN: Shopping list, French reel"><button class="vc-b" type="button" aria-label="Play OSAN: Shopping list, French reel"><img src="vid/osan.webp" width="618" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
-      <div class="vc-m"><b>OSAN</b><span>Shopping list, French reel</span></div></article>
     <article class="vc" data-v="kiabi" data-k="AI video|Demo / product presentation" data-t="Kiabi: Beverly Hills T-shirt"><button class="vc-b" type="button" aria-label="Play Kiabi: Beverly Hills T-shirt"><img src="vid/kiabi.webp" width="618" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
       <div class="vc-m"><b>Kiabi</b><span>Beverly Hills T-shirt</span></div></article>
     <article class="vc" data-v="sisters" data-k="AI video|Motion design|Storytelling" data-t="KFC: The truth about sisterhood"><button class="vc-b" type="button" aria-label="Play KFC: The truth about sisterhood"><img src="vid/sisters.webp" width="612" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
@@ -1678,7 +1708,7 @@
       <div class="vc-m"><b>Stella</b><span>Coffee and match night</span></div></article>
     <article class="vc" data-v="rteaser" data-k="Video editing|Podcast" data-t="Rouhi Podcast: Saber Oueslati, episode 8 teaser"><button class="vc-b" type="button" aria-label="Play Rouhi Podcast: Saber Oueslati, episode 8 teaser"><img src="vid/rteaser.webp" width="610" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
       <div class="vc-m"><b>Rouhi Podcast</b><span>Saber Oueslati, episode 8 teaser</span></div></article>
-    <article class="vc" hidden data-v="video2" data-k="AI video|Storytelling" data-t="Carrefour: One man, every aisle"><button class="vc-b" type="button" aria-label="Play Carrefour: One man, every aisle"><img src="vid/video2.webp" width="614" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
+    <article class="vc" data-v="video2" data-k="AI video|Storytelling" data-t="Carrefour: One man, every aisle"><button class="vc-b" type="button" aria-label="Play Carrefour: One man, every aisle"><img src="vid/video2.webp" width="614" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
       <div class="vc-m"><b>Carrefour</b><span>One man, every aisle</span></div></article>
     <article class="vc" hidden data-v="landor" data-k="AI video|Storytelling" data-t="Landor: Mother’s Day"><button class="vc-b" type="button" aria-label="Play Landor: Mother’s Day"><img src="vid/landor.webp" width="618" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
       <div class="vc-m"><b>Landor</b><span>Mother’s Day</span></div></article>
@@ -1700,6 +1730,8 @@
       <div class="vc-m"><b>KFC</b><span>Friends around the bucket</span></div></article>
     <article class="vc" hidden data-v="hst2" data-k="Motion design|Collage" data-t="Habibi Downtown: Time stretches with the sound"><button class="vc-b" type="button" aria-label="Play Habibi Downtown: Time stretches with the sound"><img src="vid/hst2.webp" width="618" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
       <div class="vc-m"><b>Habibi Downtown</b><span>Time stretches with the sound</span></div></article>
+    <article class="vc" hidden data-v="osan" data-k="Video editing|Talking head|Demo / product presentation" data-t="OSAN: Shopping list, French reel"><button class="vc-b" type="button" aria-label="Play OSAN: Shopping list, French reel"><img src="vid/osan.webp" width="618" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
+      <div class="vc-m"><b>OSAN</b><span>Shopping list, French reel</span></div></article>
     <article class="vc" hidden data-v="osanc" data-k="Video editing|Talking head|Demo / product presentation" data-t="OSAN: At the table, French reel"><button class="vc-b" type="button" aria-label="Play OSAN: At the table, French reel"><img src="vid/osanc.webp" width="618" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
       <div class="vc-m"><b>OSAN</b><span>At the table, French reel</span></div></article>
     <article class="vc" hidden data-v="cover" data-k="Motion design|Storytelling" data-t="Diari: Our story, the photo album"><button class="vc-b" type="button" aria-label="Play Diari: Our story, the photo album"><img src="vid/cover.webp" width="620" height="1100" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
