@@ -1342,6 +1342,15 @@
   @media (hover:hover) and (pointer:fine){.dt-b:hover .reel-play{transform:scale(1.1)}}
   @media (max-width:1000px){.dt{grid-template-columns:minmax(0,1fr)}.dt-h p{max-width:52ch}}
   @media (max-width:680px){.dt-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}.dt-g::-webkit-scrollbar{display:none}.dt-c{flex:none;width:72vw;scroll-snap-align:start}}
+  /* TV commercials */
+  .tvc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;flex-wrap:wrap;margin-bottom:clamp(26px,3vw,52px)}
+  .tvc-h p{max-width:36ch;font-size:clamp(17px,1.25vw,20px);line-height:1.45;letter-spacing:-.015em;color:rgba(246,245,244,.76)}
+  .tvc-g{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:clamp(14px,1.5vw,24px)}
+  .tvc-g .dt-b{aspect-ratio:9/16}
+  .tvc-g .dt-b.tvc-w{aspect-ratio:16/9}
+  .tvc-g .tvc-w .reel-play{width:66px;height:66px;right:18px;bottom:18px}
+  .tvc-g .dt-c p{max-width:56ch}
+  @media (max-width:680px){.tvc-g{grid-template-columns:minmax(0,1fr);gap:34px}.tvc-g .dt-c{width:auto}.tvc-g .tvc-w .reel-play{width:50px;height:50px;right:12px;bottom:12px}}
 </style>
 </head>
 <body>
@@ -1366,7 +1375,7 @@
   <a href="#contact" class="cta">Get in touch<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 </nav>
 
-<div class="m-menu" id="mMenu" hidden><a href="#about">About</a><a href="#screen">TV and podcast</a><a href="#social">Social media</a><a href="#work">Campaigns</a><a href="#dtc-ads">DTC video ads</a><a href="#motion">Motion and AI</a><a href="#logos">Logo design</a><a href="#capability">Capability</a><a href="#process">Process</a></div>
+<div class="m-menu" id="mMenu" hidden><a href="#about">About</a><a href="#screen">TV and podcast</a><a href="#social">Social media</a><a href="#work">Campaigns</a><a href="#tv-commercials">TV commercials</a><a href="#dtc-ads">DTC video ads</a><a href="#motion">Motion and AI</a><a href="#logos">Logo design</a><a href="#capability">Capability</a><a href="#process">Process</a></div>
 
 <!-- ============ 01 HERO ============ -->
 <div class="stage" id="top">
@@ -1649,6 +1658,18 @@
       <div class="cw-m"><span class="w-role">Art direction</span><b>Samsung</b> <em>The Perfect Match</em><span>Outdoor campaign · 2026</span></div></article>
   </div>
   <div class="w-more"><button type="button" id="wAll" aria-expanded="false">See all 17 campaigns</button></div>
+</section>
+
+<!-- ============ TV COMMERCIALS ============ -->
+<section class="block dark rv" id="tv-commercials">
+  <div class="inner tvc-h"><h2 class="h2">TV <em>commercials</em>.</h2>
+    <p>Two Christmas films for alcohol-free drinks. Press play to watch them in full, with sound.</p></div>
+  <div class="inner tvc-g">
+    <article class="dt-c"><button class="vgo dt-b tvc-w" type="button" data-g="tvc" data-v="osantv" data-t="OSAN: Home for Christmas, TV commercial" aria-label="Play OSAN: Home for Christmas, TV commercial, 1:54"><img src="vid/tvc-osan.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
+      <h3>OSAN: Home for Christmas <span>1:54</span></h3><p>Working late on 24 December, she gets a message from her mother and goes home. One by one the family comes through the door, and the bottle is on the table.</p></article>
+    <article class="dt-c"><button class="vgo dt-b" type="button" data-g="tvc" data-v="sanotv" data-t="Sano Sano: Ho ho ho, TV commercial" aria-label="Play Sano Sano: Ho ho ho, TV commercial, 2:21"><img src="vid/tvc-sano.webp" width="900" height="1600" alt="" loading="lazy" decoding="async"><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></span></button>
+      <h3>Sano Sano: Ho ho ho <span>2:21</span></h3><p>Santa has lost his spark. His elf listens, takes notes, then pours him a glass.</p></article>
+  </div>
 </section>
 
 <!-- ============ DTC ADS ============ -->
